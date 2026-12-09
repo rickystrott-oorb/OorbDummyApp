@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 
 import { requireSession } from "@/lib/auth/session";
 
-import { CUSTOMERS, addInvoice, type Invoice } from "./fixtures";
+import { CUSTOMERS, addInvoice, sendInvoices, type Invoice } from "./fixtures";
 
 const STATUSES: Invoice["status"][] = ["sent", "draft", "overdue", "paid"];
 /**
@@ -61,4 +61,18 @@ export async function createInvoiceAction(formData: FormData): Promise<void> {
     revalidatePath("/dashboard");
     revalidatePath("/invoices");
     redirect("/dashboard");
+}
+
+/**
+ * Send the ticked drafts. The same role gate as raising one: a member reads
+ * the ledger and cannot bill against it. Answers how many were sent, so the
+ * list can say so.
+ */
+export async function sendInvoicesAction(ids: string[]): Promise<{ sent: number }> {
+    const session = await requireSession();
+    if (session.role === "member" || !Array.isArray(ids)) return { sent: 0 };
+    const sent = sendInvoices(ids.filter((id): id is string => typeof id === "string").slice(0, 200));
+    revalidatePath("/invoices");
+    revalidatePath("/dashboard");
+    return { sent };
 }

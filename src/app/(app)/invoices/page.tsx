@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 
 import { INVOICES, customerById, money } from "@/lib/data/fixtures";
-import { Badge, ButtonLink, PageHeader, RowLink, Table } from "@/components/ui/primitives";
+import { requireSession } from "@/lib/auth/session";
+import { ButtonLink, PageHeader } from "@/components/ui/primitives";
+import { InvoicesTable } from "@/components/ui/invoices-table";
 import { ExportButton } from "@/components/ui/export-button";
 
 export const metadata: Metadata = { title: "Invoices" };
@@ -10,11 +12,12 @@ export const metadata: Metadata = { title: "Invoices" };
 export const dynamic = "force-dynamic";
 
 /**
- * Every invoice. The link to a row's detail page is inside `RowLink`, which
- * is how most list screens are actually written; the one href written here
- * is the way to raise a new invoice.
+ * Every invoice. The rows, their links and the "send the ticked drafts" step
+ * are in `InvoicesTable`; the one href written here is the way to raise a
+ * new invoice.
  */
-export default function InvoicesPage() {
+export default async function InvoicesPage() {
+    const session = await requireSession();
     return (
         <>
             <PageHeader
@@ -30,26 +33,18 @@ export default function InvoicesPage() {
                 }
             />
 
-            <Table columns={["Invoice", "Customer", "Issued", "Due", "Status", "Total"]}>
-                {INVOICES.map((invoice) => (
-                    <tr key={invoice.id} className="hover:bg-slate-50">
-                        <td className="px-4 py-2.5">
-                            <RowLink href={`/invoices/${invoice.id}`}>{invoice.number}</RowLink>
-                        </td>
-                        <td className="px-4 py-2.5 text-slate-600">
-                            {customerById(invoice.customerId)?.name ?? "—"}
-                        </td>
-                        <td className="px-4 py-2.5 text-slate-600">{invoice.issued}</td>
-                        <td className="px-4 py-2.5 text-slate-600">{invoice.due}</td>
-                        <td className="px-4 py-2.5">
-                            <Badge value={invoice.status} />
-                        </td>
-                        <td className="px-4 py-2.5 tabular-nums text-slate-900">
-                            {money(invoice.totalCents)}
-                        </td>
-                    </tr>
-                ))}
-            </Table>
+            <InvoicesTable
+                canSend={session.role !== "member"}
+                rows={INVOICES.map((invoice) => ({
+                    id: invoice.id,
+                    number: invoice.number,
+                    customer: customerById(invoice.customerId)?.name ?? "—",
+                    issued: invoice.issued,
+                    due: invoice.due,
+                    status: invoice.status,
+                    total: money(invoice.totalCents),
+                }))}
+            />
         </>
     );
 }

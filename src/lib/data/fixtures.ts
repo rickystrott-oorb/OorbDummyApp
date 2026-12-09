@@ -73,8 +73,8 @@ const SEED_INVOICES: Invoice[] = [
     { id: "i_2411", number: "INV-2411", customerId: "c_northwind", issued: "2026-07-01", due: "2026-07-31", status: "paid", totalCents: 480000, lines: [{ description: "Platform subscription — July", quantity: 1, unitCents: 420000 }, { description: "Additional seats", quantity: 4, unitCents: 15000 }] },
     { id: "i_2412", number: "INV-2412", customerId: "c_alder", issued: "2026-07-01", due: "2026-07-31", status: "paid", totalCents: 215000, lines: [{ description: "Platform subscription — July", quantity: 1, unitCents: 215000 }] },
     { id: "i_2413", number: "INV-2413", customerId: "c_kestrel", issued: "2026-07-14", due: "2026-08-13", status: "overdue", totalCents: 96000, lines: [{ description: "Platform subscription — July", quantity: 1, unitCents: 96000 }] },
-    { id: "i_2414", number: "INV-2414", customerId: "c_orrin", issued: "2026-08-01", due: "2026-08-31", status: "sent", totalCents: 331000, lines: [{ description: "Platform subscription — August", quantity: 1, unitCents: 295000 }, { description: "Onboarding services", quantity: 1, unitCents: 36000 }] },
-    { id: "i_2415", number: "INV-2415", customerId: "c_northwind", issued: "2026-08-01", due: "2026-08-31", status: "sent", totalCents: 495000, lines: [{ description: "Platform subscription — August", quantity: 1, unitCents: 420000 }, { description: "Additional seats", quantity: 5, unitCents: 15000 }] },
+    { id: "i_2414", number: "INV-2414", customerId: "c_orrin", issued: "2026-08-01", due: "2026-08-31", status: "draft", totalCents: 331000, lines: [{ description: "Platform subscription — August", quantity: 1, unitCents: 295000 }, { description: "Onboarding services", quantity: 1, unitCents: 36000 }] },
+    { id: "i_2415", number: "INV-2415", customerId: "c_northwind", issued: "2026-08-01", due: "2026-08-31", status: "draft", totalCents: 495000, lines: [{ description: "Platform subscription — August", quantity: 1, unitCents: 420000 }, { description: "Additional seats", quantity: 5, unitCents: 15000 }] },
     { id: "i_2416", number: "INV-2416", customerId: "c_pellhaus", issued: "2026-08-12", due: "2026-09-11", status: "draft", totalCents: 128000, lines: [{ description: "Pilot — 30 days", quantity: 1, unitCents: 128000 }] },
 ];
 
@@ -89,8 +89,8 @@ const SEED_INVOICES: Invoice[] = [
  * saved would be no test at all. It still resets when the server restarts;
  * nothing here is persistence.
  */
-const invoiceStore = globalThis as typeof globalThis & { __ledgerlineInvoices?: Invoice[] };
-export const INVOICES: Invoice[] = (invoiceStore.__ledgerlineInvoices ??= SEED_INVOICES.map((invoice) => ({
+const invoiceStore = globalThis as typeof globalThis & { __ledgerlineInvoicesV2?: Invoice[] };
+export const INVOICES: Invoice[] = (invoiceStore.__ledgerlineInvoicesV2 ??= SEED_INVOICES.map((invoice) => ({
     ...invoice,
 })));
 
@@ -117,6 +117,20 @@ export function addInvoice(input: {
     };
     INVOICES.push(invoice);
     return invoice;
+}
+
+/**
+ * Sends drafts: each named invoice still a draft becomes "sent". Anything
+ * else named is left alone — an invoice is sent once. Returns how many moved.
+ */
+export function sendInvoices(ids: readonly string[]): number {
+    let sent = 0;
+    for (const invoice of INVOICES) {
+        if (invoice.status !== "draft" || !ids.includes(invoice.id)) continue;
+        invoice.status = "sent";
+        sent += 1;
+    }
+    return sent;
 }
 
 export const PAYMENTS: Payment[] = [
