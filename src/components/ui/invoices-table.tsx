@@ -29,7 +29,19 @@ const COLUMNS = ["Invoice", "Customer", "Issued", "Due", "Status", "Total"];
  * icon is there only while something is ticked, so a visitor who has not
  * raised a draft yet has nothing to press.
  */
-export function InvoicesTable({ rows, canSend }: { rows: InvoiceRow[]; canSend: boolean }) {
+export function InvoicesTable({
+    rows,
+    canSend,
+    layout = "v1",
+    toolbar = null,
+}: {
+    rows: InvoiceRow[];
+    canSend: boolean;
+    /** Which design of the page this is (`layout-version.ts`). */
+    layout?: "v1" | "v2";
+    /** v2 only: the page's own controls, at the left of the bar over the table. */
+    toolbar?: React.ReactNode;
+}) {
     const router = useRouter();
     const [ticked, setTicked] = useState<string[]>([]);
     const [toast, setToast] = useState<string | null>(null);
@@ -58,7 +70,36 @@ export function InvoicesTable({ rows, canSend }: { rows: InvoiceRow[]; canSend: 
 
     return (
         <>
-            <div className="mb-2 flex h-8 items-center justify-between">
+            {layout === "v2" && (
+                // The redesign: one toolbar. The page's controls at the left,
+                // then the bulk send as a worded button once drafts are ticked.
+                <div
+                    data-testid="invoices-toolbar"
+                    className="mb-3 flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2"
+                >
+                    {toolbar}
+                    {chosen.length > 0 && (
+                        <button
+                            type="button"
+                            data-testid="toolbar-send-selected"
+                            disabled={pending}
+                            onClick={send}
+                            className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+                        >
+                            Send invoices
+                        </button>
+                    )}
+                    <p className="ml-auto text-sm text-slate-500">
+                        {chosen.length > 0
+                            ? `${chosen.length} selected`
+                            : canSend && drafts.length > 0
+                              ? "Select drafts to send them."
+                              : ""}
+                    </p>
+                </div>
+            )}
+
+            <div className={layout === "v2" ? "hidden" : "mb-2 flex h-8 items-center justify-between"}>
                 <p className="text-sm text-slate-500">
                     {chosen.length > 0
                         ? `${chosen.length} selected`
