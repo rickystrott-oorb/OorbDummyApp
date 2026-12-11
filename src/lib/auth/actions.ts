@@ -32,7 +32,7 @@ export async function signInAction(formData: FormData): Promise<void> {
             JSON.stringify({
                 userId: persona?.userId ?? "u_1",
                 name: persona?.name ?? email.split("@")[0] ?? "Dana Whitfield",
-                email: persona?.email ?? email ?? "dana@northwind.test",
+                email: persona?.email ?? email ?? "dana@ibm.com",
                 // A persona's own role and plan unless the form overrode them.
                 role: (formData.get("role") ? role : (persona?.role ?? role)) as Role,
                 plan: (formData.get("plan") ? plan : (persona?.plan ?? plan)) as Plan,

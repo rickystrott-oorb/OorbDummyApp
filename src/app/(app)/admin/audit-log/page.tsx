@@ -5,11 +5,11 @@ import { PageHeader, Table } from "@/components/ui/primitives";
 export const metadata: Metadata = { title: "Audit log" };
 
 const ENTRIES = [
-    { at: "2026-08-16 09:14", actor: "dana@northwind.test", action: "Signed in", detail: "Chrome · London" },
-    { at: "2026-08-15 17:02", actor: "ravi@northwind.test", action: "Sent invoice", detail: "INV-2415 to Northwind Freight" },
+    { at: "2026-08-16 09:14", actor: "dana@ibm.com", action: "Signed in", detail: "Chrome · London" },
+    { at: "2026-08-15 17:02", actor: "ravi@ibm.com", action: "Sent invoice", detail: "INV-2415 to IBM" },
     { at: "2026-08-15 11:47", actor: "system", action: "Payment failed", detail: "p_883 · card declined" },
-    { at: "2026-08-14 08:30", actor: "dana@northwind.test", action: "Changed plan", detail: "growth → scale" },
-    { at: "2026-08-12 15:55", actor: "ravi@northwind.test", action: "Invited member", detail: "joss@northwind.test" },
+    { at: "2026-08-14 08:30", actor: "dana@ibm.com", action: "Changed plan", detail: "growth → scale" },
+    { at: "2026-08-12 15:55", actor: "ravi@ibm.com", action: "Invited member", detail: "joss@ibm.com" },
 ];
 
 /** Who did what. The last screen an owner reaches, and read-only. */

@@ -73,7 +73,7 @@ export default function SwitchPage() {
                         name="email"
                         type="email"
                         required
-                        defaultValue="dana@northwind.test"
+                        defaultValue="dana@ibm.com"
                         className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-sea focus:outline-none focus:ring-1 focus:ring-sea"
                     />
                 </div>

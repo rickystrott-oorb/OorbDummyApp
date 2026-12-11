@@ -48,7 +48,7 @@ export default async function NewSchedulePage({
                     </Field>
                 </div>
                 <Field label="Recipients" htmlFor="recipients" hint="One address per line.">
-                    <textarea id="recipients" name="recipients" rows={3} defaultValue="dana@northwind.test" className={`${INPUT} max-w-lg`} />
+                    <textarea id="recipients" name="recipients" rows={3} defaultValue="dana@ibm.com" className={`${INPUT} max-w-lg`} />
                 </Field>
                 <Field label="Format" htmlFor="format">
                     <select id="format" name="format" defaultValue="PDF" className={`${INPUT} max-w-sm`}>

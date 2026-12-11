@@ -6,10 +6,10 @@ import { Card, Locked, PageHeader, Table } from "@/components/ui/primitives";
 export const metadata: Metadata = { title: "Team" };
 
 const TEAM = [
-    { name: "Dana Whitfield", email: "dana@northwind.test", role: "owner", lastSeen: "today" },
-    { name: "Ravi Chandra", email: "ravi@northwind.test", role: "admin", lastSeen: "yesterday" },
-    { name: "Mei Lin", email: "mei@northwind.test", role: "member", lastSeen: "3 days ago" },
-    { name: "Joss Kerrigan", email: "joss@northwind.test", role: "member", lastSeen: "2 weeks ago" },
+    { name: "Dana Whitfield", email: "dana@ibm.com", role: "owner", lastSeen: "today" },
+    { name: "Ravi Chandra", email: "ravi@ibm.com", role: "admin", lastSeen: "yesterday" },
+    { name: "Mei Lin", email: "mei@ibm.com", role: "member", lastSeen: "3 days ago" },
+    { name: "Joss Kerrigan", email: "joss@ibm.com", role: "member", lastSeen: "2 weeks ago" },
 ];
 
 /** Who else is in here. Members cannot see their colleagues' access levels. */
@@ -50,7 +50,7 @@ export default async function TeamPage() {
                             id="invite"
                             name="invite"
                             type="email"
-                            placeholder="colleague@northwind.test"
+                            placeholder="colleague@ibm.com"
                             className="mt-1 w-64 rounded-md border border-slate-300 px-3 py-2 text-sm"
                         />
                     </div>

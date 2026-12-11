@@ -7,16 +7,20 @@ import type { Plan, Role } from "./session";
  * from their email DOMAIN, so a single persona could only ever demonstrate the
  * happy path. These four cover every case that resolution has:
  *
- * - `dana@northwind.test` — a contact Oorb knows, at a company it knows.
- * - `marcus@northwind.test` — a colleague at the same company, so two people's
+ * - `dana@ibm.com` — a contact Oorb knows, at a company it knows.
+ * - `marcus@ibm.com` — a colleague at the same company, so two people's
  *   friction rolls up to one account.
- * - `newstarter@saltmarsh.test` — nobody Oorb has been told about, at a domain
+ * - `newstarter@target.com` — nobody Oorb has been told about, at a domain
  *   it recognises: the company resolves, the contact stays null.
  * - `someone@gmail.com` — a personal address, which matches nothing and must
  *   stay unmatched rather than being guessed at.
  *
- * The emails use `.test`, which is reserved by RFC 2606 and can never be a real
- * domain — nothing here can accidentally address a live person.
+ * LOCAL DEMO ONLY: the customers wear real company names and real domains
+ * (IBM, Target, …) so Oorb draws their logos and backgrounds; the people
+ * are invented, so an address here may happen to be somebody's. Nothing in
+ * this app sends mail. The ids (`ws_northwind`, …) are kept from when the
+ * customers were fictional. The remaining `.test` addresses are the cases
+ * that must match NO company.
  */
 
 /** A customer workspace a person can act inside. */
@@ -49,8 +53,8 @@ export const PERSONAS: Persona[] = [
     {
         userId: "u_1",
         name: "Dana Whitfield",
-        email: "dana@northwind.test",
-        company: "Northwind Freight",
+        email: "dana@ibm.com",
+        company: "IBM",
         role: "owner",
         plan: "scale",
         demonstrates: "A known contact at a known company",
@@ -58,8 +62,8 @@ export const PERSONAS: Persona[] = [
     {
         userId: "u_2",
         name: "Marcus Reed",
-        email: "marcus@northwind.test",
-        company: "Northwind Freight",
+        email: "marcus@ibm.com",
+        company: "IBM",
         role: "member",
         plan: "scale",
         demonstrates: "A colleague — same company, second person",
@@ -67,8 +71,8 @@ export const PERSONAS: Persona[] = [
     {
         userId: "u_3",
         name: "Priya Nair",
-        email: "newstarter@saltmarsh.test",
-        company: "Saltmarsh Analytics",
+        email: "newstarter@target.com",
+        company: "Target",
         role: "admin",
         plan: "growth",
         demonstrates: "Unknown person, known domain — company only",
@@ -110,7 +114,7 @@ export const PERSONAS: Persona[] = [
         plan: "scale",
         demonstrates: "A consultant inside two customers' workspaces",
         accounts: [
-            { id: "ws_northwind", domain: "northwind.test", name: "Northwind Freight" },
+            { id: "ws_northwind", domain: "ibm.com", name: "IBM" },
             { id: "ws_levis", domain: "levis.test", name: "Levis" },
         ],
     },

@@ -45,7 +45,7 @@ export default async function DashboardPage() {
                 <h2 className="text-sm font-semibold text-ink">This week</h2>
                 <ul className="mt-3 space-y-2 text-sm text-slate-600">
                     <li>· INV-2413 went overdue on 13 August — the card payment failed.</li>
-                    <li>· Pellhaus Manufacturing&apos;s pilot ends in nine days.</li>
+                    <li>· Caterpillar&apos;s pilot ends in nine days.</li>
                     <li>· Two invoices are scheduled to send on the first.</li>
                 </ul>
             </Card>

@@ -56,7 +56,7 @@ const COOKIE = "ledgerline_session";
 const DEFAULT_SESSION: Session = {
     userId: "u_1",
     name: "Dana Whitfield",
-    email: "dana@northwind.test",
+    email: "dana@ibm.com",
     role: "owner",
     plan: "scale",
     subscriptionActive: true,

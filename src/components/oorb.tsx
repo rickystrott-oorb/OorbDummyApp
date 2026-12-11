@@ -47,7 +47,7 @@ export function Oorb({
  * re-identifies only when the PERSON changes. A consultant switching
  * workspace is the same person in another customer's account, so this says
  * so — o.js then starts a new session for the new account, and their clicks
- * in Levis never land on Northwind's row. `identify` merges, so the repeat
+ * in Levis never land on IBM's row. `identify` merges, so the repeat
  * on first load is free.
  */
 function WorkspaceSwitch({ email, accountId, accountDomain }: { email?: string; accountId?: string; accountDomain?: string }) {
