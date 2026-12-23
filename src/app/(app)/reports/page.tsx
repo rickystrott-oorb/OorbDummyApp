@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { requireSession, planAtLeast } from "@/lib/auth/session";
 import { REPORTS } from "@/lib/data/fixtures";
 import { PageHeader, RowLink, Table } from "@/components/ui/primitives";
+import { changeOn } from "@/lib/changes/changes";
 
 export const metadata: Metadata = { title: "Reports" };
 
@@ -15,10 +16,18 @@ export const metadata: Metadata = { title: "Reports" };
  */
 export default async function ReportsPage() {
     const session = await requireSession();
+    const reworded = await changeOn("reports-wording");
 
     return (
         <>
-            <PageHeader title="Reports" description="Standing analyses, run on a schedule." />
+            <PageHeader
+                title="Reports"
+                description={
+                    reworded
+                        ? "Standing analyses your whole team can open, run on a schedule."
+                        : "Standing analyses, run on a schedule."
+                }
+            />
 
             <Table columns={["Report", "Summary", "Cadence", "Plan"]}>
                 {REPORTS.map((report) => {

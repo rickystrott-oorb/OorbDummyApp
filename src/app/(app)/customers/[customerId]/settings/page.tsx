@@ -5,6 +5,7 @@ import { requireSession } from "@/lib/auth/session";
 import { contactsForCustomer, customerById } from "@/lib/data/fixtures";
 import { Card, Done, Field, INPUT, Locked, SubmitButton } from "@/components/ui/primitives";
 import { DemoForm } from "@/components/ui/demo-form";
+import { changeOn } from "@/lib/changes/changes";
 
 export const metadata: Metadata = { title: "Billing settings" };
 
@@ -31,6 +32,7 @@ export default async function CustomerSettingsPage({
     const { done } = await searchParams;
     const base = `/customers/${customer.id}/settings`;
     const contacts = contactsForCustomer(customer.id);
+    const noPurchaseOrder = await changeOn("billing-no-po");
 
     if (done) {
         return (
@@ -70,9 +72,11 @@ export default async function CustomerSettingsPage({
                         ))}
                     </select>
                 </Field>
-                <Field label="Purchase order" htmlFor="po" hint="Printed on every invoice when set.">
-                    <input id="po" name="po" placeholder="PO-2026-0148" className={`${INPUT} max-w-sm`} />
-                </Field>
+                {!noPurchaseOrder && (
+                    <Field label="Purchase order" htmlFor="po" hint="Printed on every invoice when set.">
+                        <input id="po" name="po" placeholder="PO-2026-0148" className={`${INPUT} max-w-sm`} />
+                    </Field>
+                )}
                 <label className="flex items-center gap-2 text-sm text-slate-700">
                     <input type="checkbox" name="reminders" defaultChecked className="h-4 w-4 accent-sea" />
                     Send automatic reminders when an invoice goes overdue

@@ -53,6 +53,17 @@ export const APP_NAV: NavSection[] = [
     },
 ];
 
+/** The sidebar's table, with Customers reworded when the `sidebar-accounts` change is on (`changes.json`). */
+export function appNav(accounts: boolean): NavSection[] {
+    if (!accounts) return APP_NAV;
+    return APP_NAV.map((section) => ({
+        ...section,
+        items: section.items.map((item) =>
+            item.href === "/customers" ? { href: "/customers", label: "Accounts" } : item
+        ),
+    }));
+}
+
 /** The settings sub-navigation, rendered by the settings layout. */
 export const SETTINGS_NAV: NavItem[] = [
     { href: "/settings", label: "Overview" },

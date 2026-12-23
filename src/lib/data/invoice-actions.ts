@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 
 import { requireSession } from "@/lib/auth/session";
 
-import { CUSTOMERS, addInvoice, sendInvoices, type Invoice } from "./fixtures";
+import { CUSTOMERS, addInvoice, sendInvoices, setInvoiceStatus, type Invoice } from "./fixtures";
 
 const STATUSES: Invoice["status"][] = ["sent", "draft", "overdue", "paid"];
 /**
@@ -75,4 +75,17 @@ export async function sendInvoicesAction(ids: string[]): Promise<{ sent: number 
     revalidatePath("/invoices");
     revalidatePath("/dashboard");
     return { sent };
+}
+
+/**
+ * Set one invoice's status from the list. The same role gate again, and the
+ * status is checked against the four that exist: it comes from the browser.
+ */
+export async function setInvoiceStatusAction(id: string, status: Invoice["status"]): Promise<{ saved: boolean }> {
+    const session = await requireSession();
+    if (session.role === "member" || !STATUSES.includes(status)) return { saved: false };
+    const saved = setInvoiceStatus(id, status);
+    revalidatePath("/invoices");
+    revalidatePath("/dashboard");
+    return { saved };
 }

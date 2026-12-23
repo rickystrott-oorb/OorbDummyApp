@@ -133,6 +133,14 @@ export function sendInvoices(ids: readonly string[]): number {
     return sent;
 }
 
+/** Moves one invoice to any status, by hand. False when there is no such invoice. */
+export function setInvoiceStatus(id: string, status: Invoice["status"]): boolean {
+    const invoice = invoiceById(id);
+    if (!invoice) return false;
+    invoice.status = status;
+    return true;
+}
+
 export const PAYMENTS: Payment[] = [
     { id: "p_881", invoiceId: "i_2411", method: "transfer", receivedAt: "2026-07-24", amountCents: 480000, status: "settled" },
     { id: "p_882", invoiceId: "i_2412", method: "direct_debit", receivedAt: "2026-07-29", amountCents: 215000, status: "settled" },

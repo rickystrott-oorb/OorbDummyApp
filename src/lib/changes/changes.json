@@ -1,0 +1,88 @@
+[
+    {
+        "id": "set-up-integrations",
+        "name": "Integrations: a button is renamed",
+        "what": "“Connect” becomes “Set up” on the Integrations page.",
+        "message": "Integrations: Connect is now Set up",
+        "files": [
+            {
+                "path": "src/app/(app)/integrations/page.tsx",
+                "removed": ["data-testid={`connect-${slug}`}", "{integration.connected ? \"Disconnect\" : \"Connect\"}"],
+                "added": ["data-testid={`set-up-${slug}`}", "{integration.connected ? \"Disconnect\" : \"Set up\"}"]
+            }
+        ]
+    },
+    {
+        "id": "invoices-toolbar",
+        "name": "Invoices: the buttons move",
+        "what": "The Invoices page's buttons move into a toolbar, “New invoice” becomes “Create invoice”, and Export CSV goes inside an Actions menu.",
+        "message": "Invoices: one toolbar for every action",
+        "files": [
+            {
+                "path": "src/app/(app)/invoices/page.tsx",
+                "removed": ["<ButtonLink href=\"/invoices/new\" testId=\"invoices-new-invoice\">", "New invoice", "<ExportButton />"],
+                "added": ["<ButtonLink href=\"/invoices/new\" testId=\"toolbar-create-invoice\">", "Create invoice", "<InvoiceActionsMenu />"]
+            },
+            {
+                "path": "src/components/ui/invoices-table.tsx",
+                "removed": ["data-testid=\"invoices-send\"", "aria-label=\"Send invoices\""],
+                "added": ["data-testid=\"toolbar-send-selected\"", "Send invoices"]
+            }
+        ]
+    },
+    {
+        "id": "billing-no-po",
+        "name": "Billing settings: a field is removed",
+        "what": "“Purchase order” is gone from a customer's Billing settings.",
+        "message": "Billing settings: drop the purchase order field",
+        "files": [
+            {
+                "path": "src/app/(app)/customers/[customerId]/settings/page.tsx",
+                "removed": [
+                    "<Field label=\"Purchase order\" htmlFor=\"po\" hint=\"Printed on every invoice when set.\">",
+                    "<input id=\"po\" name=\"po\" placeholder=\"PO-2026-0148\" className={`${INPUT} max-w-sm`} />"
+                ],
+                "added": []
+            }
+        ]
+    },
+    {
+        "id": "invoice-form-note",
+        "name": "New invoice: only a note is added",
+        "what": "A line of help appears above the New invoice form. No button or field changes.",
+        "message": "New invoice: say how invoices are numbered",
+        "files": [
+            {
+                "path": "src/app/(app)/invoices/new/page.tsx",
+                "removed": [],
+                "added": ["Every invoice is numbered for you when it is saved."]
+            }
+        ]
+    },
+    {
+        "id": "sidebar-accounts",
+        "name": "Sidebar: a link is renamed",
+        "what": "“Customers” becomes “Accounts” in the sidebar, on every page.",
+        "message": "Sidebar: Customers is now Accounts",
+        "files": [
+            {
+                "path": "src/components/nav/nav-items.ts",
+                "removed": ["{ href: \"/customers\", label: \"Customers\" }"],
+                "added": ["{ href: \"/customers\", label: \"Accounts\" }"]
+            }
+        ]
+    },
+    {
+        "id": "reports-wording",
+        "name": "Reports: new wording",
+        "what": "The sentence under the Reports heading is reworded.",
+        "message": "Reports: say who a report is for",
+        "files": [
+            {
+                "path": "src/app/(app)/reports/page.tsx",
+                "removed": ["\"Standing analyses, run on a schedule.\""],
+                "added": ["\"Standing analyses your whole team can open, run on a schedule.\""]
+            }
+        ]
+    }
+]

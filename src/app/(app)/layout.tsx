@@ -1,5 +1,6 @@
 import { requireSession } from "@/lib/auth/session";
 import { Sidebar } from "@/components/nav/sidebar";
+import { changeOn } from "@/lib/changes/changes";
 
 /**
  * The signed-in shell, and the only auth gate in the app.
@@ -13,7 +14,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
 
     return (
         <div className="flex min-h-screen">
-            <Sidebar session={session} />
+            <Sidebar session={session} accounts={await changeOn("sidebar-accounts")} />
             <main className="flex-1 overflow-x-hidden">
                 <div className="mx-auto max-w-screen-xl space-y-6 px-8 py-8">{children}</div>
             </main>

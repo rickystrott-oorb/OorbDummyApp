@@ -2,15 +2,16 @@ import type { Metadata } from "next";
 
 import { requireSession } from "@/lib/auth/session";
 import { Card, PageHeader } from "@/components/ui/primitives";
-import { setLayoutAction } from "@/lib/layout/layout-actions";
-import { layoutVersion } from "@/lib/layout/layout-version";
+import { SimulateUpdateButton } from "@/components/ui/simulate-update-button";
+import { setChangeAction } from "@/lib/changes/change-actions";
+import { CHANGES, changesOn } from "@/lib/changes/changes";
 
 export const metadata: Metadata = { title: "Settings" };
 
 /** What this workspace is, at a glance. */
 export default async function SettingsPage() {
     const session = await requireSession();
-    const layout = await layoutVersion();
+    const on = await changesOn();
 
     return (
         <>
@@ -33,41 +34,51 @@ export default async function SettingsPage() {
                 </dl>
             </Card>
 
-            {/* The redesign switch (`layout-version.ts`): Invoices in its
-                original design or the new one, for this browser. */}
+            {/* Pretend releases (`changes.json`): each changes this app, for
+                this browser, so what Oorb does about it can be watched. */}
             <Card>
-                <div className="flex flex-wrap items-center justify-between gap-4">
-                    <div className="max-w-xl">
-                        <h2 className="text-sm font-semibold text-ink">Invoices layout</h2>
-                        <p className="mt-1 text-sm text-slate-600">
-                            The new design moves the Invoices page&apos;s buttons into a toolbar: &ldquo;New
-                            invoice&rdquo; becomes &ldquo;Create invoice&rdquo;, and Export CSV moves into an
-                            Actions menu. Applies to this browser.
-                        </p>
-                    </div>
-                    <form action={setLayoutAction} className="inline-flex rounded-md border border-slate-300 bg-white p-0.5">
-                        {(
-                            [
-                                { value: "v1", label: "Classic (v1)" },
-                                { value: "v2", label: "New (v2)" },
-                            ] as const
-                        ).map((choice) => (
-                            <button
-                                key={choice.value}
-                                type="submit"
-                                name="layout"
-                                value={choice.value}
-                                data-testid={`layout-${choice.value}`}
-                                aria-pressed={layout === choice.value}
-                                className={`rounded px-3 py-1.5 text-sm font-medium ${
-                                    layout === choice.value ? "bg-sea text-white" : "text-slate-600 hover:bg-slate-50"
-                                }`}
-                            >
-                                {choice.label}
-                            </button>
-                        ))}
-                    </form>
-                </div>
+                <h2 className="text-sm font-semibold text-ink">Test changes</h2>
+                <p className="mt-1 max-w-2xl text-sm text-slate-600">
+                    Each one changes this app the way a new release would, so you can see what it does to your
+                    walkthroughs. They apply to this browser only.
+                    {process.env.NODE_ENV === "development" &&
+                        " Simulate update switches one on and tells your local Oorb it was pushed."}
+                </p>
+                <ul className="mt-4 divide-y divide-slate-100 border-t border-slate-100">
+                    {CHANGES.map((change) => (
+                        <li key={change.id} className="flex items-center justify-between gap-4 py-4 last:pb-0">
+                            <div className="max-w-xl">
+                                <h3 className="text-sm font-medium text-ink">{change.name}</h3>
+                                <p className="mt-0.5 text-sm text-slate-600">{change.what}</p>
+                                {process.env.NODE_ENV === "development" && (
+                                    <SimulateUpdateButton change={change.id} name={change.name} />
+                                )}
+                            </div>
+                            <form action={setChangeAction} className="inline-flex shrink-0 rounded-md border border-slate-300 bg-white p-0.5">
+                                <input type="hidden" name="change" value={change.id} />
+                                {(["off", "on"] as const).map((state) => {
+                                    const chosen = on.includes(change.id) === (state === "on");
+                                    return (
+                                        <button
+                                            key={state}
+                                            type="submit"
+                                            name="state"
+                                            value={state}
+                                            data-testid={`change-${change.id}-${state}`}
+                                            aria-label={`${change.name}: ${state}`}
+                                            aria-pressed={chosen}
+                                            className={`rounded px-3 py-1.5 text-sm font-medium ${
+                                                chosen ? "bg-sea text-white" : "text-slate-600 hover:bg-slate-50"
+                                            }`}
+                                        >
+                                            {state === "on" ? "On" : "Off"}
+                                        </button>
+                                    );
+                                })}
+                            </form>
+                        </li>
+                    ))}
+                </ul>
             </Card>
         </>
     );

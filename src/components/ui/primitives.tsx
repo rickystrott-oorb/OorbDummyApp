@@ -57,11 +57,14 @@ const TONES: Record<string, string> = {
     manual: "bg-sky-50 text-sky-700",
 };
 
+/** The colours a status is shown in, shared with the badge that can be changed. */
+export function badgeTone(value: string): string {
+    return TONES[value] ?? "bg-slate-100 text-slate-600";
+}
+
 export function Badge({ value }: { value: string }) {
     return (
-        <span
-            className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${TONES[value] ?? "bg-slate-100 text-slate-600"}`}
-        >
+        <span className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${badgeTone(value)}`}>
             {value.replace(/_/g, " ")}
         </span>
     );

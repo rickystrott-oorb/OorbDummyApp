@@ -6,7 +6,7 @@ import { ButtonLink, PageHeader } from "@/components/ui/primitives";
 import { InvoicesTable } from "@/components/ui/invoices-table";
 import { ExportButton } from "@/components/ui/export-button";
 import { InvoiceActionsMenu } from "@/components/ui/invoice-actions-menu";
-import { layoutVersion } from "@/lib/layout/layout-version";
+import { changeOn } from "@/lib/changes/changes";
 
 export const metadata: Metadata = { title: "Invoices" };
 
@@ -18,8 +18,8 @@ export const dynamic = "force-dynamic";
  * are in `InvoicesTable`; the one href written here is the way to raise a
  * new invoice.
  *
- * TWO DESIGNS, chosen by a cookie (`layout-version.ts`, switched in
- * Settings). v1 keeps "New invoice" and "Export CSV" at the heading's right.
+ * TWO DESIGNS, chosen by a cookie (`invoices-toolbar` in `changes.json`,
+ * switched in Settings). v1 keeps "New invoice" and "Export CSV" at the heading's right.
  * v2 is the redesign: a toolbar under the heading, with the first button
  * reworded "Create invoice", Export CSV moved inside an "Actions" menu, and
  * the bulk send a worded button at the toolbar's left rather than an icon at
@@ -28,7 +28,7 @@ export const dynamic = "force-dynamic";
  */
 export default async function InvoicesPage() {
     const session = await requireSession();
-    const layout = await layoutVersion();
+    const layout = (await changeOn("invoices-toolbar")) ? "v2" : "v1";
     return (
         <>
             {layout === "v2" ? (

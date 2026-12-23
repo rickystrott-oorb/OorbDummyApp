@@ -4,6 +4,7 @@ import { requireSession } from "@/lib/auth/session";
 import { CUSTOMERS } from "@/lib/data/fixtures";
 import { createInvoiceAction } from "@/lib/data/invoice-actions";
 import { Card, Locked, PageHeader } from "@/components/ui/primitives";
+import { changeOn } from "@/lib/changes/changes";
 
 export const metadata: Metadata = { title: "New invoice" };
 
@@ -23,6 +24,7 @@ export default async function NewInvoicePage({
 }) {
     const session = await requireSession();
     const { error } = await searchParams;
+    const note = await changeOn("invoice-form-note");
 
     if (session.role === "member") {
         return (
@@ -45,6 +47,11 @@ export default async function NewInvoicePage({
                     {error && (
                         <p className="text-sm text-red-600">
                             That did not save. Choose a customer and enter an amount above zero.
+                        </p>
+                    )}
+                    {note && (
+                        <p className="text-sm text-slate-500">
+                            Every invoice is numbered for you when it is saved.
                         </p>
                     )}
                     <div>

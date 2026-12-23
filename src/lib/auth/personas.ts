@@ -145,6 +145,20 @@ export const PERSONAS: Persona[] = [
         plan: "growth",
         demonstrates: "Unknown person, unknown company — nothing in Oorb yet",
     },
+    /**
+     * Ricky himself, on his real address — the one persona that is NOT a
+     * `.test` address, added on purpose so he can be a Ledgerline user under
+     * the same identity he has in Oorb.
+     */
+    {
+        userId: "u_10",
+        name: "Richard Strott",
+        email: "richardstrott@gmail.com",
+        company: "—",
+        role: "owner",
+        plan: "scale",
+        demonstrates: "Ricky's own address — a personal one, and an Oorb teammate",
+    },
 ];
 
 /** The persona for an address, when the form was filled from the list. */

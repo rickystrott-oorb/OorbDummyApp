@@ -4,7 +4,7 @@ import { planAtLeast, type Session } from "@/lib/auth/session";
 import { findPersona } from "@/lib/auth/personas";
 import { switchWorkspaceAction } from "@/lib/auth/actions";
 
-import { APP_NAV } from "./nav-items";
+import { appNav } from "./nav-items";
 
 /**
  * The signed-in chrome.
@@ -13,7 +13,7 @@ import { APP_NAV } from "./nav-items";
  * sees in the sidebar matches what they can actually open. Each screen still
  * re-checks: the sidebar is a courtesy, not a boundary.
  */
-export function Sidebar({ session }: { session: Session }) {
+export function Sidebar({ session, accounts }: { session: Session; accounts: boolean }) {
     return (
         <aside className="flex w-60 shrink-0 flex-col border-r border-slate-200 bg-white">
             <div className="border-b border-slate-100 px-5 py-4">
@@ -26,7 +26,7 @@ export function Sidebar({ session }: { session: Session }) {
             </div>
 
             <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-4">
-                {APP_NAV.map((section) => {
+                {appNav(accounts).map((section) => {
                     const visible = section.items.filter(
                         (item) =>
                             (!item.roles || item.roles.includes(session.role)) &&

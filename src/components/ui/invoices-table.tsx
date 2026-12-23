@@ -3,8 +3,10 @@
 import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 
+import type { Invoice } from "@/lib/data/fixtures";
 import { sendInvoicesAction } from "@/lib/data/invoice-actions";
 
+import { InvoiceStatusSelect } from "./invoice-status-select";
 import { Badge, RowLink } from "./primitives";
 
 export interface InvoiceRow {
@@ -13,7 +15,7 @@ export interface InvoiceRow {
     customer: string;
     issued: string;
     due: string;
-    status: string;
+    status: Invoice["status"];
     total: string;
 }
 
@@ -28,6 +30,9 @@ const COLUMNS = ["Invoice", "Customer", "Issued", "Due", "Status", "Total"];
  * Only a draft carries a tick — there is nothing to send twice — and the
  * icon is there only while something is ticked, so a visitor who has not
  * raised a draft yet has nothing to press.
+ *
+ * Whoever can send can also change a status by hand, from its badge. A member
+ * sees the plain badge.
  */
 export function InvoicesTable({
     rows,
@@ -37,7 +42,7 @@ export function InvoicesTable({
 }: {
     rows: InvoiceRow[];
     canSend: boolean;
-    /** Which design of the page this is (`layout-version.ts`). */
+    /** Which design of the page this is (`invoices-toolbar` in `changes.json`). */
     layout?: "v1" | "v2";
     /** v2 only: the page's own controls, at the left of the bar over the table. */
     toolbar?: React.ReactNode;
@@ -192,7 +197,11 @@ export function InvoicesTable({
                                 <td className="px-4 py-2.5 text-slate-600">{row.issued}</td>
                                 <td className="px-4 py-2.5 text-slate-600">{row.due}</td>
                                 <td className="px-4 py-2.5">
-                                    <Badge value={row.status} />
+                                    {canSend ? (
+                                        <InvoiceStatusSelect id={row.id} number={row.number} status={row.status} />
+                                    ) : (
+                                        <Badge value={row.status} />
+                                    )}
                                 </td>
                                 <td className="px-4 py-2.5 tabular-nums text-slate-900">{row.total}</td>
                             </tr>

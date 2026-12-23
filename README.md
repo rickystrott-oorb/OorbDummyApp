@@ -73,6 +73,15 @@ stop meaning anything.
 `/settings/notifications` — a form somebody starts and leaves is the only way to
 produce a form-abandon signal.
 
+## Changing the app under a walkthrough
+
+**Settings → Test changes** switches on pretend releases, for this browser: a
+renamed button, a removed field and so on. They are in
+`src/lib/changes/changes.json`, each with the diff a push of it would carry.
+**Simulate update** beside each also tells a local Oorb it was pushed, so its
+walkthroughs can be flagged and updated without GitHub: it runs `bun run
+push:simulate <change>` in the Oorb folder (`../Oorb`, or `OORB_DIR`).
+
 ## What is deliberately not here
 
 No database. Every figure is a fixture in `src/lib/data/fixtures.ts`, and the
